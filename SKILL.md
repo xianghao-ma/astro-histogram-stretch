@@ -1,6 +1,6 @@
 ---
 name: astro-histogram-stretch
-description: 用 PixInsight HistogramTransformation 文档中的裁切、MTF 和动态范围扩展算法，通过独立 Python 脚本拉伸 FITS/TIFF 天文图像。适用于显示拉伸、彩色图线性背景中性化与配色、黑白点和中间调调整；不用于测光校准、直方图均衡化或生成替代天体图像。
+description: 用 PixInsight HistogramTransformation 文档中的裁切、MTF 和动态范围扩展算法，通过独立 Python 脚本拉伸 FITS/TIFF 天文图像。适用于显示拉伸、彩色图线性背景中性化与配色、Euclid VIS 明度合成、黑白点和中间调调整；不用于测光校准、直方图均衡化或生成替代天体图像。
 ---
 
 # 天文图像直方图拉伸
@@ -64,6 +64,14 @@ description: 用 PixInsight HistogramTransformation 文档中的裁切、MTF 和
 6. 交付拉伸图像、PNG 预览和参数 JSON 的链接，简述参数与裁切结果。
    彩色图还交付校色后的线性文件、背景掩膜/区域图及线性系数记录。
    拉伸 FITS/TIFF 是非线性显示产品，不能作为保留原始通量的测光数据。
+
+## Euclid VIS 明度合成
+
+用户要求保留 Euclid 彩图的配色并显示 VIS 的细节，或指定用 VIS 明度填补彩图缺口时，
+在基础线性配色和显示拉伸之后使用 [Euclid VIS 明度流程](references/euclid-vis-luminance.md)。
+输入为同一 WCS 像素网格上的 RGB 显示 FITS 和实测 VIS 科学 FITS。
+整图合成使用经过亮度匹配的 VIS 替换 CIELAB 的 `L*`，沿用基础 RGB 色度。
+局部补洞只更改指定缺测区域。保留有效区和 VIS 灰度来源掩膜，并将输出标为显示产品。
 
 ## 命令
 
