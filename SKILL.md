@@ -67,11 +67,12 @@ description: 用 PixInsight HistogramTransformation 文档中的裁切、MTF 和
 
 ## Euclid VIS 明度合成
 
-用户要求保留 Euclid 彩图的配色并显示 VIS 的细节，或指定用 VIS 明度填补彩图缺口时，
+用户要求保留 Euclid 彩图的配色并显示 VIS 的细节，或使用单色图填补 Euclid 彩图缺口时，
 在基础线性配色和显示拉伸之后使用 [Euclid VIS 明度流程](references/euclid-vis-luminance.md)。
 输入为同一 WCS 像素网格上的 RGB 显示 FITS 和实测 VIS 科学 FITS。
 整图合成使用经过亮度匹配的 VIS 替换 CIELAB 的 `L*`，沿用基础 RGB 色度。
-局部补洞只更改指定缺测区域。保留有效区和 VIS 灰度来源掩膜，并将输出标为显示产品。
+默认用有效 VIS 实测像素的中性灰度填补视场内的缺口。用户可指定补洞范围或保留透明。
+保存有效区和单色填补掩膜，并将输出标为显示产品。
 
 ## 命令
 
@@ -115,8 +116,8 @@ PYTHON SKILL_DIR/scripts/stretch.py apply /absolute/path/rgb.fits \
   TIFF 为 float32。另有 `preview.png`、`diagnostics.png`、`parameters.json`。
   TIFF 不携带 FITS WCS，PNG 为量化预览。自适应模式另存
   `adaptive_parameters.json` 与 `selection_masks.npz`，记录选择依据与固定评估掩膜。
-- FITS 仅输出变换后的科学图像及 VALID 掩膜，不复制未经传播的误差数组。
-  BUNIT 改为无量纲，历史记录标明显示用途。图像网格不变。
+- 通用拉伸 FITS 保存显示图像及 VALID 掩膜。Euclid 明度合成另存 VIS_FILL。
+  原始误差数组留在输入。BUNIT 改为无量纲，历史记录标明显示用途。图像网格保持原样。
 - 默认 PNG/诊断图按 FITS 的 lower 原点或 TIFF 的 upper 原点显示，
   不改变数据文件的数组顺序；可用 `--origin` 覆盖显示方向。
 - 本实现不支持 XISF、alpha、多页 TIFF、复数数据、依赖外部表的 WCS 或图像配准。三维数据仅支持
